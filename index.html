@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notre histoire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tendre, intime, sobre — une lettre qu'on ouvre seul.
+   IDEA: une enveloppe scellée qu'on ouvre d'un geste, puis la lettre.
+   PICTURE: enveloppe avec sceau en cœur, puis deux chemins qui se rejoignent.
+   COLOUR and TYPE: rose poudré, encre lie-de-vin, or doux ; Great Vibes + Cormorant.
+   LAYOUT: une seule colonne centrée, comme une feuille de papier. */
+:root{color-scheme:light;
+  --bg:#f3dfe2;
+  --paper:#fffaf8;
+  --ink:#4a1424;
+  --soft:#8a4a5a;
+  --gold:#b8873b;
+  --wine:#8e1f3c}
+:root[data-theme=light]{color-scheme:light}*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.6 "Cormorant Garamond",Georgia,serif;overflow-x:clip;min-height:100vh}
+.stage{min-height:100vh;display:grid;place-items:center;padding:24px 16px}
+.env{width:min(420px,92vw);text-align:center}
+.env svg{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 30px rgba(74,20,36,.25))}
+.env h1{font:400 clamp(40px,10vw,56px)/1.05 "Great Vibes",cursive;margin:18px 0 6px;color:var(--wine)}
+.env p{margin:0 0 22px;color:var(--soft);font-style:italic}
+button{font:600 18px "Cormorant Garamond",serif;background:var(--wine);color:#fff;border:0;border-radius:999px;padding:12px 30px;min-height:48px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.letter{display:none;max-width:640px;margin:0 auto;padding:clamp(28px,5vw,56px) 16px 64px}
+.open .stage{display:none}.open .letter{display:block;animation:rise .9s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.open .letter{animation:none}}
+.sheet{background:var(--paper);border-radius:6px;padding:clamp(26px,6vw,56px);box-shadow:0 20px 50px rgba(74,20,36,.18)}
+.sheet h2{font:400 clamp(38px,8vw,52px)/1.05 "Great Vibes",cursive;color:var(--wine);margin:0 0 4px;text-align:center}
+.sub{text-align:center;color:var(--soft);font-style:italic;margin:0 0 24px}
+.paths{display:block;width:100%;height:auto;margin:0 auto 28px;max-width:420px}
+.story p{margin:0 0 16px}
+.orn{text-align:center;color:var(--gold);font-size:22px;margin:30px 0}
+.poem h3{font:400 34px/1.1 "Great Vibes",cursive;text-align:center;color:var(--wine);margin:0 0 20px}
+.poem .st{text-align:center;margin:0 0 22px;font-style:italic;font-size:20px;line-height:1.55}
+.sign{text-align:right;font:400 40px/1 "Great Vibes",cursive;color:var(--wine);margin:28px 0 0}
+.date{text-align:right;color:var(--soft);font-size:15px;margin:6px 0 0}
+.to{text-align:center;font:400 30px/1.2 "Great Vibes",cursive;color:var(--soft);margin:0 0 34px}
+.ch{text-align:left}
+.ch .num{text-align:center;font-size:14px;color:var(--gold);margin:0 0 2px;font-style:italic}
+.ch h4{text-align:center;font:400 clamp(30px,7vw,38px)/1.15 "Great Vibes",cursive;color:var(--wine);margin:0 0 18px}
+.ch p{margin:0 0 14px;text-align:justify;hyphens:auto}
+.ch .first::first-letter{float:left;font:400 64px/0.8 "Great Vibes",cursive;color:var(--wine);padding:6px 8px 0 0}
+.quote{text-align:center!important;font-style:italic;font-size:21px;color:var(--wine);margin:20px 0!important}
+.big{font:400 clamp(34px,8vw,46px)/1.15 "Great Vibes",cursive;text-align:center!important;color:var(--wine);margin:10px 0 18px!important}
+.end{margin-top:34px!important}
+.div{text-align:center;color:var(--gold);margin:28px 0;letter-spacing:.6em}
+.dua{margin:24px 0 8px;padding:18px 22px;border-inline-start:3px solid var(--gold);background:#fbeef0;font-style:italic;border-radius:4px}
+
+/* animation */
+#flap{transform-box:fill-box;transform-origin:50% 0;transition:transform .7s ease,opacity .5s ease .6s}
+#envsvg{overflow:visible}
+#seal{transform-box:fill-box;transform-origin:center;transition:transform .45s ease,opacity .45s ease}
+#paper{transition:transform .9s cubic-bezier(.2,.8,.2,1) .55s}
+.opening #seal{transform:scale(.3);opacity:0}
+.opening #flap{transform:scaleY(-1);opacity:0}
+.opening #paper{transform:translateY(-90px)}
+.opening .env h1,.opening .env p,.opening .env button{opacity:0;transition:opacity .4s}
+.env svg{animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.hearts span{position:absolute;top:-30px;color:#c9506f;opacity:.35;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(260deg)}}
+.stage,.letter{position:relative;z-index:1}
+.ch,.big,.dua,.sign,.date{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s ease}
+.seen{opacity:1!important;transform:none!important}
+.sheet h2{animation:glow 3s ease-in-out infinite alternate}
+@keyframes glow{to{text-shadow:0 0 18px rgba(201,80,111,.35)}}
+@media(prefers-reduced-motion:reduce){.env svg,.hearts span,.sheet h2{animation:none}.hearts{display:none}.ch,.big,.dua,.sign,.date{opacity:1;transform:none}#flap,#seal,#paper{transition:none}}
+</style>
+</head>
+<body>
+<section class="stage">
+  <div class="env">
+    <svg viewBox="0 0 400 300" aria-hidden="true" id="envsvg">
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf8"/><stop offset="1" stop-color="#f1d6da"/></linearGradient>
+      </defs>
+      <rect x="10" y="60" width="380" height="230" rx="10" fill="#ecc9cf"/>
+      <g id="paper"><rect x="40" y="80" width="320" height="190" rx="6" fill="#fffaf8"/>
+        <path d="M80 120 H320 M80 145 H300 M80 170 H310 M80 195 H260" stroke="#e7c3ca" stroke-width="4" stroke-linecap="round"/>
+        <path d="M200 250 C184 239 187 227 194 227 C197 227 200 230 200 232 C200 230 203 227 206 227 C213 227 216 239 200 250 Z" fill="#8e1f3c"/></g>
+      <path d="M10 70 Q10 60 20 60 L200 200 L10 290 Z" fill="#f5dde1"/>
+      <path d="M390 70 Q390 60 380 60 L200 200 L390 290 Z" fill="#f5dde1"/>
+      <path d="M10 290 L200 175 L390 290 Z" fill="url(#g)"/>
+      <g id="flap"><path d="M10 70 Q10 60 22 60 L378 60 Q390 60 390 70 L200 190 Z" fill="#f7e6e9" stroke="#e2b8c0" stroke-width="2"/></g>
+      <g id="seal"><circle cx="200" cy="188" r="34" fill="#8e1f3c"/>
+      <circle cx="200" cy="188" r="28" fill="none" stroke="#b8873b" stroke-width="1.5"/>
+      <path d="M200 204 C178 188 184 172 194 172 C198 172 200 176 200 178 C200 176 202 172 206 172 C216 172 222 188 200 204 Z" fill="#fffaf8"/></g>
+    </svg>
+    <h1>Pour Hamadou Kande</h1>
+    <p>Une lettre de Fatou, rien que pour toi</p>
+    <button id="open">Ouvrir la lettre</button>
+  </div>
+</section>
+
+<main class="letter">
+  <article class="sheet">
+    <h2>Notre histoire</h2>
+    <p class="sub">De la route de Colobane jusqu'à aujourd'hui</p>
+    <svg class="paths" viewBox="0 0 420 110" aria-hidden="true">
+      <path d="M10 95 C90 95 120 40 210 55" fill="none" stroke="#b8873b" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round"/>
+      <path d="M410 95 C330 95 300 40 210 55" fill="none" stroke="#8e1f3c" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round"/>
+      <path d="M210 70 C192 57 196 44 205 44 C208 44 210 47 210 49 C210 47 212 44 215 44 C224 44 228 57 210 70 Z" fill="#8e1f3c"/>
+    </svg>
+    <p class="to">Pour Hamadou Kande</p>
+
+    <section class="ch">
+      <p class="num">Chapitre I</p>
+      <h4>La rencontre</h4>
+      <p class="first">Il y a des rencontres que l'on croit ordinaires, jusqu'au jour où elles deviennent les plus belles pages de notre histoire.</p>
+      <p>La nôtre a commencé dans un Grand Boaw, sur un chemin qui me conduisait vers Colobane. Je ne savais pas encore que ce jour-là, au milieu d'une conversation toute simple, Allah allait placer sur ma route une personne qui finirait par occuper une si grande place dans mon cœur.</p>
+      <p>Nous avons parlé de la vie, de nos rêves, de l'avenir… Et sans que je m'en rende compte, quelque chose de précieux commençait à naître entre nous.</p>
+    </section>
+    <div class="div" aria-hidden="true">✦</div>
+    <section class="ch">
+      <p class="num">Chapitre II</p>
+      <h4>Un geste qui m'a touchée</h4>
+      <p>Tu m'as demandé mon numéro, et tu m'as offert bien plus qu'un simple cadeau. Ce petit chargeur d'iPhone, accompagné de ces sept mille francs, m'a touchée d'une manière que tu ne peux peut-être pas imaginer.</p>
+      <p>Ce n'était pas la valeur de ce que tu m'avais donné, mais la délicatesse de ton geste, l'attention que tu m'avais accordée, et cette façon si naturelle que tu as de faire du bien aux autres.</p>
+    </section>
+    <div class="div" aria-hidden="true">✦</div>
+    <section class="ch">
+      <p class="num">Chapitre III</p>
+      <h4>De l'amitié à l'amour</h4>
+      <p>Au début, j'étais timide. Je ne savais pas vraiment comment comprendre ce qui se passait entre nous. Je me demandais si cette amitié, née de nos rencontres répétées, pouvait un jour devenir quelque chose de plus beau.</p>
+      <p>J'avais mes doutes, mes petites peurs, mes questions silencieuses… Mais plus le temps passait, plus je découvrais en toi une personne que je ne voulais plus simplement croiser, mais que je voulais garder près de moi.</p>
+      <p class="quote">Et sans même m'en apercevoir, je suis tombée amoureuse.</p>
+    </section>
+    <div class="div" aria-hidden="true">✦</div>
+    <section class="ch">
+      <p class="num">Chapitre IV</p>
+      <h4>Ce que j'aime en toi</h4>
+      <p>J'aime ta gentillesse, ta douceur, cette attention que tu portes aux autres. J'aime ta façon de parler, et ton sourire qui rend les moments simples tellement plus précieux.</p>
+      <p>Et puis, il y a tes yeux… Tes beaux yeux, dans lesquels je pourrais me perdre sans jamais regretter le chemin. Ils ont cette lumière qui me rassure, cette profondeur qui me donne envie de te connaître encore davantage.</p>
+      <p>Et tes lèvres… Elles ont quelque chose de tellement beau, de tellement attirant, que parfois, il me suffit de te regarder pour comprendre pourquoi mon cœur s'attache autant à toi.</p>
+      <p>Tu es beau, oui, mais pas seulement de cette beauté que l'on remarque au premier regard. Tu es beau dans tes gestes, dans ta gentillesse, dans ta manière d'être, dans cette paix que ta présence m'apporte.</p>
+    </section>
+    <div class="div" aria-hidden="true">✦</div>
+    <section class="ch">
+      <p class="num">Chapitre V</p>
+      <h4>Aujourd'hui</h4>
+      <p>Quand je repense à notre rencontre, je souris. Je ne cherchais rien de particulier ce jour-là, et pourtant, la vie m'a offert quelqu'un de précieux.</p>
+      <p>Je ne sais pas tout ce que l'avenir nous réserve. Mais je sais que notre rencontre a une place particulière dans mon histoire, et que les sentiments que je porte pour toi sont sincères.</p>
+      <p class="quote">Tu es devenu bien plus qu'un ami. Tu es devenu une personne que mon cœur choisit, doucement, chaque jour.</p>
+    </section>
+    <div class="div" aria-hidden="true">✦</div>
+    <section class="ch">
+      <p class="num">Chapitre VI</p>
+      <h4>Mon cadeau d'Allah</h4>
+      <p>Si je devais donner un nom à ce que tu représentes pour moi, je dirais simplement :</p>
+      <p class="big">Mon cadeau d'Allah</p>
+      <p>Pas parce que tu es parfait, mais parce que ta présence dans ma vie est une bénédiction que je n'avais pas prévue.</p>
+      <blockquote class="dua">Qu'Allah protège ce lien, qu'Il mette la sincérité dans nos intentions, la paix dans nos cœurs et la baraka dans ce que nous construisons.</blockquote>
+    </section>
+    <div class="div" aria-hidden="true">✦</div>
+
+    <section class="ch">
+      <p class="num">Épilogue</p>
+      <h4>Souviens-toi</h4>
+      <p>Si un jour tu te demandes à quel point tu comptes pour moi, souviens-toi qu'il y a eu un jour où deux personnes ont simplement parlé de la vie dans un Grand Boaw… Et qu'il y a aujourd'hui une personne qui remercie Allah d'avoir fait de cette conversation le début de son plus beau sentiment.</p>
+      <p>Je t'aime avec douceur, avec sincérité, et avec cette gratitude particulière que l'on ressent lorsqu'on reçoit quelque chose que l'on n'avait même pas osé demander.</p>
+    </section>
+
+    <p class="big end">À toi, mon beau cadeau d'Allah ❤️</p>
+    <p class="sign">Fatou Kebe</p>
+    <p class="date">11 novembre 2026</p>
+  </article>
+</main>
+
+<script>
+{
+  const root=document.documentElement;
+  const hearts=document.createElement('div');hearts.className='hearts';
+  const sy=['❤','♡','❦','✿'];
+  for(let i=0;i<16;i++){const h=document.createElement('span');h.textContent=sy[i%sy.length];
+    h.style.left=(Math.random()*100)+'vw';h.style.fontSize=(12+Math.random()*16)+'px';
+    h.style.animationDuration=(9+Math.random()*10)+'s';h.style.animationDelay=(-Math.random()*18)+'s';hearts.appendChild(h)}
+  document.body.prepend(hearts);
+  const items=document.querySelectorAll('.ch,.big,.dua,.sign,.date');
+  let io=null;
+  if('IntersectionObserver' in window){io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}},{threshold:.15});}
+  const reveal=()=>{if(io)items.forEach(el=>io.observe(el));else items.forEach(el=>el.classList.add('seen'))};
+  const show=()=>{root.classList.add('open');window.scrollTo(0,0);reveal()};
+  const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById('open').addEventListener('click',()=>{
+    if(reduce){show();return}
+    root.classList.add('opening');setTimeout(show,1700);
+  });
+  if(location.hash==='#lettre')show();
+}
+</script>
+</body>
+</html>
